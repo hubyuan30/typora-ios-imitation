@@ -879,15 +879,14 @@ footer {
 }
 
 /* ==========================================================================
-   v2：代码块与表格改成更明显的毛玻璃
+   v2：代码块与表格改成毛玻璃
    —— v1 里两者只是「淡色实底」，白底下看不出通透。
-   —— 这里用「顶部白、底部偏冷的半透明渐变 + 大半径背景模糊 + 1px 亮边
-      + 外侧冷色投影」来做出玻璃厚度；仍然不改任何文字排版与代码块结构。
+   —— 用「半透明冷色实底 + 大半径背景模糊 + 1px 亮边 + 外侧冷色投影」
+      来做出玻璃厚度；不使用渐变，也不改任何文字排版与代码块结构。
    ========================================================================== */
 
 :root {
-  --lg-glass-fill-top: rgba(255, 255, 255, 0.72);
-  --lg-glass-fill-bottom: rgba(231, 240, 251, 0.5);
+  --lg-glass-fill: rgba(243, 246, 251, 0.55);
   --lg-glass-edge: rgba(255, 255, 255, 0.95);
   --lg-glass-hairline: rgba(15, 23, 42, 0.055);
   --lg-glass-inner-shade: rgba(30, 60, 110, 0.06);
@@ -896,12 +895,8 @@ footer {
 
 /* ---- 代码块 ---- */
 .md-fences {
-  background-color: rgba(255, 255, 255, 0.3);
-  background-image: linear-gradient(
-    180deg,
-    var(--lg-glass-fill-top) 0%,
-    var(--lg-glass-fill-bottom) 100%
-  );
+  background-color: rgba(241, 245, 251, 0.62);
+  background-image: none;
   border: 1px solid var(--lg-glass-edge);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   backdrop-filter: blur(22px) saturate(170%);
@@ -917,24 +912,16 @@ footer {
 }
 
 .code-tooltip {
-  background-color: rgba(255, 255, 255, 0.86);
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.9),
-    rgba(232, 240, 251, 0.7)
-  );
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: none;
   border: 1px solid var(--lg-glass-edge);
   box-shadow: inset 0 1px 0 #fff, 0 10px 26px -16px var(--lg-glass-drop);
 }
 
 /* ---- 表格 ---- */
 #write table {
-  background-color: rgba(255, 255, 255, 0.32);
-  background-image: linear-gradient(
-    180deg,
-    var(--lg-glass-fill-top) 0%,
-    var(--lg-glass-fill-bottom) 100%
-  );
+  background-color: var(--lg-glass-fill);
+  background-image: none;
   border-collapse: separate;
   border-spacing: 0;
   border: 1px solid var(--lg-glass-edge);
@@ -949,12 +936,8 @@ footer {
 }
 
 #write thead th {
-  background-color: rgba(255, 255, 255, 0.34) !important;
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.72),
-    rgba(255, 255, 255, 0.24)
-  );
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  background-image: none;
   border-bottom: 1px solid rgba(30, 60, 110, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
