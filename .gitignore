@@ -1,0 +1,17 @@
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# 临时产物
+*.tmp
+*.bak
+*.probe-bak
+*.test-bak
+*.full-bak
+*~
+
+# 参考资料不参与构建，但保留在仓库里
+# （如需排除，取消下一行注释）
+# references/

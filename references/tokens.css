@@ -1,0 +1,111 @@
+/**
+ * nico-glass-kit design tokens.
+ * Dark-over-background values are the default; elements rendered over light
+ * backgrounds carry `[data-ngs-light="true"]` which swaps the token set.
+ */
+:root {
+  /*
+   * CSS-side optics defaults: only tokens actually consumed by glass.css.
+   * src/core/tokens.test.ts pins these to DEFAULT_OPTICS (src/core/optics.ts)
+   * so the two tables cannot drift apart; blur/saturation/brightness and the
+   * lens params live in JS only.
+   */
+  --ngs-glass-tint: rgb(18 20 26);
+  --ngs-glass-tint-strength: 0.2;
+
+  /* radii */
+  --ngs-radius-sm: 12px;
+  --ngs-radius-md: 20px;
+  --ngs-radius-lg: 28px;
+  --ngs-radius-capsule: 999px;
+
+  /* motion */
+  --ngs-transition-fast: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ngs-transition: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* typography */
+  --ngs-font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* over-dark (default) tinting */
+  --ngs-tint-hover: rgba(255, 255, 255, 0.05);
+  --ngs-active-bg: rgba(255, 255, 255, 0.22);
+  --ngs-text: rgba(255, 255, 255, 0.94);
+  --ngs-text-dim: rgba(255, 255, 255, 0.62);
+  --ngs-focus-ring: rgba(255, 255, 255, 0.7);
+
+  /* controls (switch / checkbox / slider / progress / spinner) */
+  --ngs-track: rgba(255, 255, 255, 0.18);
+  --ngs-fill: rgba(255, 255, 255, 0.92);
+  /* Translucent sibling of --ngs-fill for glass-cut control parts
+     (switch knob, checkbox mark): keeps the fill readable but lets the
+     backdrop show through, backed by inset rim highlights in the CSS. */
+  --ngs-fill-glass: rgba(255, 255, 255, 0.55);
+  --ngs-on-fill: rgba(15, 17, 24, 0.95);
+  /* Rail fill (slider selected side, switch ON progress) and the clearer knob
+     that rides it: the knob is deliberately more transparent than the rail so
+     it reads as a glass bead over the empty part of the channel. */
+  --ngs-rail-fill: rgba(255, 255, 255, 0.55);
+  --ngs-knob-fill: rgba(255, 255, 255, 0.22);
+
+  /* tone glyphs (badge dots / alert icons) */
+  --ngs-tone-info: #60a5fa;
+  --ngs-tone-success: #34d399;
+  --ngs-tone-warning: #fbbf24;
+  --ngs-tone-danger: #f87171;
+
+  /* rim light (over dark) */
+  --ngs-rim-top: rgba(255, 255, 255, 0.5);
+  --ngs-rim-top-soft: rgba(255, 255, 255, 0.16);
+  --ngs-rim-edge: rgba(255, 255, 255, 0.28);
+  --ngs-rim-bottom: rgba(0, 0, 0, 0.22);
+
+  /* shadow (over dark) */
+  --ngs-shadow: 0 10px 32px rgba(0, 0, 0, 0.34);
+  --ngs-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+
+  /* fallback (no backdrop-filter support): mostly opaque */
+  --ngs-tint-fallback: rgba(26, 28, 38, 0.88);
+}
+
+/* Per-surface material parameters feed the public tokens; more specific
+   component styles and inline public token overrides keep their precedence. */
+.ngs-surface {
+  --ngs-glass-tint: var(--ngs-material-tint, rgb(18 20 26));
+  --ngs-glass-tint-strength: var(--ngs-material-tint-strength, 0.2);
+}
+
+/* over-light token set */
+.ngs-surface[data-ngs-light='true'] {
+  --ngs-glass-tint: var(--ngs-material-tint, rgb(255 255 255));
+  --ngs-tint-hover: rgba(0, 0, 0, 0.1);
+  --ngs-active-bg: rgba(255, 255, 255, 0.66);
+  --ngs-text: rgba(10, 12, 20, 0.88);
+  --ngs-text-dim: rgba(10, 12, 20, 0.56);
+  --ngs-focus-ring: rgba(10, 12, 20, 0.5);
+
+  --ngs-track: rgba(10, 12, 20, 0.14);
+  --ngs-fill: rgba(10, 12, 20, 0.82);
+  --ngs-fill-glass: rgba(10, 12, 20, 0.5);
+  --ngs-on-fill: rgba(255, 255, 255, 0.96);
+  /* Same dark tone as the rail fill over dark, at a far lower alpha so the
+     filled side stays a soft grey instead of a black bar. */
+  --ngs-rail-fill: rgba(10, 12, 20, 0.3);
+  --ngs-knob-fill: rgba(10, 12, 20, 0.2);
+
+  --ngs-tone-info: #1d4ed8;
+  --ngs-tone-success: #047857;
+  --ngs-tone-warning: #b45309;
+  --ngs-tone-danger: #b91c1c;
+
+  --ngs-rim-top: rgba(255, 255, 255, 0.9);
+  --ngs-rim-top-soft: rgba(255, 255, 255, 0.4);
+  --ngs-rim-edge: rgba(255, 255, 255, 0.65);
+  --ngs-rim-bottom: rgba(0, 0, 0, 0.1);
+
+  --ngs-shadow: 0 10px 32px rgba(15, 20, 40, 0.16);
+  --ngs-shadow-sm: 0 4px 16px rgba(15, 20, 40, 0.12);
+
+  --ngs-tint-fallback: rgba(244, 246, 252, 0.92);
+}

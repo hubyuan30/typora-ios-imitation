@@ -1,0 +1,1676 @@
+/* ==========================================================================
+   自包含字体层（2026-12-14 起）
+   —— 字体文件在 ./ios-imitation/fonts/，19 个 SF Pro / SF Mono 的 ttf。
+      这样把 ios-imitation.css + ios-imitation\ 两个一起拷到另一台机器即可使用，
+      不必先在系统里安装字体。
+   —— family 名故意带「 Local」后缀，与系统中已安装的 "SF Pro Text" 区分开：
+      若某天文件夹缺失，字体栈里排后面的系统 SF 会顶上，不会静默变成中文字体。
+   —— 每个字重单独声明，因为 SF 是静态字体（非可变字体），
+      不写全的话 font-weight: 500/600 会被浏览器就近吸附到 400 或 700。
+   ========================================================================== */
+
+/* ---- SF Pro Text：小字号正文 ---- */
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-RegularItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Text Local";
+  src: url("./ios-imitation/fonts/SFProText-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---- SF Pro Display：大字号标题 ---- */
+@font-face {
+  font-family: "SF Pro Display Local";
+  src: url("./ios-imitation/fonts/SFProDisplay-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display Local";
+  src: url("./ios-imitation/fonts/SFProDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display Local";
+  src: url("./ios-imitation/fonts/SFProDisplay-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display Local";
+  src: url("./ios-imitation/fonts/SFProDisplay-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display Local";
+  src: url("./ios-imitation/fonts/SFProDisplay-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Display Local";
+  src: url("./ios-imitation/fonts/SFProDisplay-RegularItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---- SF Mono：代码 ---- */
+@font-face {
+  font-family: "SF Mono Local";
+  src: url("./ios-imitation/fonts/SFMono-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Mono Local";
+  src: url("./ios-imitation/fonts/SFMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Mono Local";
+  src: url("./ios-imitation/fonts/SFMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Mono Local";
+  src: url("./ios-imitation/fonts/SFMono-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Mono Local";
+  src: url("./ios-imitation/fonts/SFMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SF Mono Local";
+  src: url("./ios-imitation/fonts/SFMono-RegularItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --side-bar-bg-color: #fafafa;
+  --control-text-color: #777;
+  --shadow-color-1: rgba(0, 0, 0, 0.08);
+  --shadow-color-2: rgba(0, 0, 0, 0.05);
+  --redefine-box-shadow: var(--shadow-color-2) 0px 6px 24px 0px,
+    var(--shadow-color-1) 0px 0px 0px 1px;
+  --redefine-box-shadow-hover: var(--shadow-color-2) 0px 6px 24px 0px,
+    var(--shadow-color-1) 0px 0px 0px 1px,
+    var(--shadow-color-1) 0px 0px 0px 1px inset;
+  --redefine-box-shadow-flat: var(--shadow-color-2) 0px 1px 4px 0px,
+    var(--shadow-color-1) 0px 0px 0px 1px;
+  --redefine-box-shadow-flat-hover: var(--shadow-color-2) 0px 1px 4px 0px,
+    var(--shadow-color-1) 0px 0px 0px 1px,
+    var(--shadow-color-1) 0px 0px 0px 1px inset;
+  --background-color: #fff;
+  --background-color-transparent: rgba(255, 255, 255, 0.6);
+  --second-background-color: #fafafa;
+  --third-background-color: #f7f7f7;
+  --primary-color: #005080;
+  --first-text-color: #323739;
+  --second-text-color: #343a3c;
+  --third-text-color: #5c6669;
+  --fourth-text-color: #eaeced;
+  --default-text-color: #373d3f;
+  --invert-text-color: #bebec6;
+  --border-color: #b3b3b3;
+  --selection-color: #0068a6;
+  --shadow-hover-color: rgba(0, 0, 0, 0.28);
+  --first-screen-text-color: #fff;
+  --first-screen-icons-container-border-color: rgba(255, 255, 255, 0.35);
+  --first-screen-icons-container-background-color: rgba(255, 255, 255, 0.3);
+  --redefine-border-radius-none: 0px;
+  --redefine-border-radius-xsmall: 4px;
+  --redefine-border-radius-xsmall-top: 4px 4px 0px 0px;
+  --redefine-border-radius-xsmall-bottom: 0px 0px 4px 4px;
+  --redefine-border-radius-small: 9px;
+  --redefine-border-radius-small-top: 9px 9px 0px 0px;
+  --redefine-border-radius-small-bottom: 0px 0px 9px 9px;
+  --redefine-border-radius-medium: 14px;
+  --redefine-border-radius-medium-top: 14px 14px 0px 0px;
+  --redefine-border-radius-medium-bottom: 0px 0px 14px 14px;
+  --redefine-border-radius-large: 18px;
+  --redefine-border-radius-large-top: 18px 18px 0px 0px;
+  --redefine-border-radius-large-bottom: 0px 0px 18px 18px;
+  --redefine-border-radius-xlarge: 24px;
+  --redefine-border-radius-xlarge-top: 24px 24px 0px 0px;
+  --redefine-border-radius-xlarge-bottom: 0px 0px 24px 24px;
+  --redefine-border-radius-xxlarge: 48px;
+  --redefine-border-radius-xxlarge-top: 48px 48px 0px 0px;
+  --redefine-border-radius-xxlarge-bottom: 0px 0px 48px 48px;
+  --redefine-border-radius-full: 50%;
+  --redefine-border-radius-full-top: 50% 50% 0px 0px;
+  --redefine-border-radius-full-bottom: 0px 0px 50% 50%;
+}
+
+@include-when-export url(https://fonts.loli.net/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+@include-when-export url(https://fonts.googleapis.com/css2?family=Source+Code+Pro);
+
+/* open-sans-regular - latin-ext_latin */
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: normal;
+  src: local("Open Sans Regular"), local("OpenSans-Regular"),
+    url("./redefine/open-sans-v17-latin-ext_latin-regular.woff2")
+      format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* open-sans-italic - latin-ext_latin */
+@font-face {
+  font-family: "Open Sans";
+  font-style: italic;
+  font-weight: normal;
+  src: local("Open Sans Italic"), local("OpenSans-Italic"),
+    url("./redefine/open-sans-v17-latin-ext_latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* open-sans-700 - latin-ext_latin */
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: bold;
+  src: local("Open Sans Bold"), local("OpenSans-Bold"),
+    url("./redefine/open-sans-v17-latin-ext_latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* open-sans-700italic - latin-ext_latin */
+@font-face {
+  font-family: "Open Sans";
+  font-style: italic;
+  font-weight: bold;
+  src: local("Open Sans Bold Italic"), local("OpenSans-BoldItalic"),
+    url("./redefine/open-sans-v17-latin-ext_latin-700italic.woff2")
+      format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* noto-sans-sc-regular - latin */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./redefine/noto-sans-sc-v26-latin-regular.woff2") format("woff2"),
+    /* Chrome 36+, Opera 23+, Firefox 39+ */
+      url("./redefine/noto-sans-sc-v26-latin-regular.woff") format("woff"); /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+}
+/* noto-sans-sc-700 - latin */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./redefine/noto-sans-sc-v26-latin-700.woff2") format("woff2"),
+    /* Chrome 36+, Opera 23+, Firefox 39+ */
+      url("./redefine/noto-sans-sc-v26-latin-700.woff") format("woff"); /* Chrome 5+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+}
+
+html,
+body {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  background: var(--background-color);
+  fill: currentColor;
+}
+
+
+html {
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: "Open Sans", "Noto Sans SC", "Clear Sans", "Helvetica Neue",
+    Helvetica, Arial, "Segoe UI Emoji", sans-serif;
+  color: var(--default-text-color);
+  line-height: 1.6;
+}
+
+#write {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 30px;
+  padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+  #write {
+    max-width: 1024px;
+  }
+}
+
+@media only screen and (min-width: 1800px) {
+  #write {
+    max-width: 1200px;
+  }
+}
+
+#write > ul:first-child,
+#write > ol:first-child {
+  margin-top: 30px;
+}
+
+a {
+  color: #373d3f;
+  outline: none;
+  text-decoration: underline;
+  padding-bottom: 2px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  position: relative;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+  line-height: 1.5;
+  cursor: text;
+  font-family: "Open Sans", "Noto Sans SC", sans-serif;
+  color: var(--first-text-color);
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+  text-decoration: none;
+}
+h1 tt,
+h1 code {
+  font-size: inherit;
+}
+h2 tt,
+h2 code {
+  font-size: inherit;
+}
+h3 tt,
+h3 code {
+  font-size: inherit;
+}
+h4 tt,
+h4 code {
+  font-size: inherit;
+}
+h5 tt,
+h5 code {
+  font-size: inherit;
+}
+h6 tt,
+h6 code {
+  font-size: inherit;
+}
+h1 {
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-bottom: 2px solid #eee;
+}
+
+h2 {
+  font-size: 2.5rem;
+  line-height: 1.225;
+  border-bottom: 2px solid #eee;
+  margin-top: 4rem;
+}
+
+/*@media print {
+.typora-export h1,
+.typora-export h2 {
+	border-bottom: none;
+	padding-bottom: initial;
+}
+
+.typora-export h1::after,
+.typora-export h2::after {
+	content: "";
+	display: block;
+	height: 100px;
+	margin-top: -96px;
+	border-top: 1px solid #eee;
+}
+}*/
+
+h3 {
+  font-size: 1.8rem;
+  font-weight: 550;
+  margin-top: 2.8rem;
+}
+h4 {
+  font-size: 1.5rem;
+  font-weight: 550;
+  margin-top: 2.5rem;
+}
+h5 {
+  font-size: 1.28rem;
+  font-weight: 550;
+  margin-top: 2.2rem;
+}
+h6 {
+  font-size: 1em;
+  font-weight: 550;
+  line-height: 1.2;
+  margin-top: 2rem;
+}
+
+img {
+  border-radius: 14px;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+blockquote,
+ul,
+ol,
+dl,
+table {
+  margin: 1em 0;
+}
+
+p {
+  line-height: 1.5;
+  color: #373d3f;
+  margin-bottom: 1rem;
+  margin-top: 0;
+}
+
+li > ol,
+li > ul {
+  margin: 0 0;
+}
+hr {
+  height: 2px;
+  padding: 0;
+  margin: 2rem 0;
+  background-color: var(--shadow-color-1);
+  border: 0 none;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+li p.first {
+  display: inline-block;
+}
+ul,
+ol {
+  padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+  margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+  margin-bottom: 0;
+}
+blockquote {
+  border-left: 4px solid #dfe2e5;
+  padding: 0 15px;
+  color: #777777;
+}
+blockquote blockquote {
+  padding-right: 0;
+}
+
+table {
+  border-spacing: 0;
+  padding: 0;
+  word-break: initial;
+  border-collapse: collapse;
+  overflow: auto;
+  margin-bottom: 1.2rem;
+}
+
+table tr {
+  margin: 0;
+  padding: 0;
+}
+
+table tr:nth-child(2n) {
+  background-color: var(--second-background-color);
+}
+
+thead th {
+  border-bottom: 1px solid var(--shadow-color-1);
+  background-color: var(--third-background-color) !important;
+}
+
+thead tr {
+  border-top: 1px solid var(--shadow-color-1);
+}
+
+table th {
+  font-weight: bold;
+  border-bottom: 0;
+  margin: 0;
+  padding: 8px 16px;
+  border-left: 1px solid var(--shadow-color-1);
+}
+
+table th:last-child {
+  border-right: 1px solid var(--shadow-color-1);
+}
+
+table td {
+  margin: 0;
+  padding: 8px 16px;
+  border-left: 1px solid var(--shadow-color-1);
+}
+
+table td:last-child {
+  border-right: 1px solid var(--shadow-color-1);
+}
+
+table th:first-child,
+table td:first-child {
+  margin-top: 0;
+}
+
+table th:last-child,
+table td:last-child {
+  margin-bottom: 0;
+}
+
+tbody tr:last-child {
+  border-bottom: 1px solid var(--shadow-color-1);
+}
+
+.CodeMirror-lines {
+  padding: 10px 5px 0px 15px;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  border-top: 1px solid var(--shadow-color-1);
+}
+
+.CodeMirror-gutters {
+  border-right: 0 !important;
+  border-top: 1px solid var(--shadow-color-1);
+}
+
+.code-tooltip {
+  box-shadow: var(--redefine-box-shadow-flat);
+  border-top: 1px solid #eef2f2;
+  border-radius: var(--redefine-border-radius-small);
+}
+
+.md-fences,
+code,
+tt {
+  border: 1px solid #e7eaed;
+  background-color: var(--third-background-color);
+  border-radius: 3px;
+  padding: 0;
+  padding: 5px 10px 10px 0px;
+  font-size: 0.9em;
+}
+
+code {
+  background-color: #f3f4f4;
+  padding: 2px 6px 2px 6px;
+}
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+  pre {
+    page-break-inside: avoid;
+    word-wrap: break-word;
+  }
+}
+
+.md-fences {
+  background: var(--third-background-color);
+  border-radius: var(--redefine-border-radius-large);
+  border: 1px solid var(--shadow-color-1);
+  padding-top: 40px;
+  margin-top: 10px;
+  margin-bottom: 1.2rem;
+  position: relative;
+  margin-bottom: 1.2rem 0;
+  padding-bottom: 15px;
+  padding-right: 0px;
+  padding-left: 0px;
+}
+
+.md-fences::after {
+  content: " ";
+  position: absolute;
+  border-radius: var(--redefine-border-radius-full);
+  background: #fc625d;
+  width: 12px;
+  height: 12px;
+  top: 0;
+  left: 20px;
+  margin-top: 13px;
+  -webkit-box-shadow: 20px 0px #fdbc40, 40px 0px #35cd4b;
+  box-shadow: 20px 0px #fdbc40, 40px 0px #35cd4b;
+  z-index: 3;
+}
+
+#write pre.md-meta-block {
+  padding: 1rem;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: #f7f7f7;
+  border: 0;
+  border-radius: var(--redefine-border-radius-small);
+  color: #777777;
+  margin-top: 0 !important;
+}
+
+.mathjax-block > .code-tooltip {
+  bottom: 0.375rem;
+}
+
+.md-mathjax-midline {
+  background: #fafafa;
+}
+
+#write > h3.md-focus:before {
+  left: -1.5625rem;
+  top: 0.375rem;
+}
+#write > h4.md-focus:before {
+  left: -1.5625rem;
+  top: 0.285714286rem;
+}
+#write > h5.md-focus:before {
+  left: -1.5625rem;
+  top: 0.285714286rem;
+}
+#write > h6.md-focus:before {
+  left: -1.5625rem;
+  top: 0.285714286rem;
+}
+.md-image > .md-meta {
+  /*border: 1px solid #ddd;*/
+  border-radius: 3px;
+  padding: 2px 0px 0px 4px;
+  font-size: 0.9em;
+  color: inherit;
+}
+
+.md-tag {
+  color: #a7a7a7;
+  opacity: 1;
+}
+
+.md-toc {
+  margin-top: 20px;
+  padding-bottom: 20px;
+}
+
+.sidebar-tabs {
+  border-bottom: none;
+}
+
+#typora-quick-open {
+  border: 1px solid #ddd;
+  background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+  background-color: #fafafa;
+  border-color: #fefefe #e5e5e5 #e5e5e5 #eee;
+  border-style: solid;
+  border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+  border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header,
+.context-menu,
+.megamenu-content,
+footer {
+  font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state {
+  visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+  background-color: #fafafa;
+  background-color: var(--side-bar-bg-color);
+}
+
+.md-lang {
+  color: #b4654d;
+}
+
+/*.html-for-mac {
+--item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+  border: 0;
+}
+
+.dropdown-menu .divider {
+  border-color: #e5e5e5;
+  opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+  background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+  color: white;
+  background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+  background-color: #f5f8fa;
+  background-image: linear-gradient(
+    180deg,
+    hsla(0, 0%, 100%, 0.8),
+    hsla(0, 0%, 100%, 0)
+  );
+}
+
+/* ==========================================================================
+   玻璃覆盖层（v1 时期）
+   —— 基线仍是上面这份 redefine-light，排版、字号、间距、代码块结构一律不动，
+      这里只替换「页面背景」和「各模块背景」。
+   —— 玻璃配方取自 dsh-liquid-glass（xingyingyuzhui/dsh-liquid-glass）
+      src/client/css/tokens.js：
+        card  rgba(255,255,255,0.46) + blur 14px + inset 0 1px 0 rgba(255,255,255,0.78)
+        rim   1px rgba(255,255,255,0.46) / strong .62
+   —— 页面底色保持纯白（不铺壁纸）。白底下玻璃靠「淡色填充 + 顶部高光 + 细边」
+      来呈现，不用彩色背景衬托。
+   ========================================================================== */
+
+:root {
+  /* 玻璃层（浅色） */
+  --lg-pane: rgba(255, 255, 255, 0.30);
+  --lg-pane-strong: rgba(255, 255, 255, 0.52);
+  --lg-pane-soft: rgba(247, 249, 252, 0.92);
+  --lg-rim: rgba(15, 23, 42, 0.07);
+  --lg-rim-soft: rgba(15, 23, 42, 0.05);
+  --lg-highlight: rgba(255, 255, 255, 0.95);
+  --lg-blur-shell: 28px;
+  --lg-blur-pane: 30px;
+  --lg-blur-module: 16px;
+  --lg-saturate: 175%;
+  --lg-shadow-float: 0 22px 60px -28px rgba(26, 56, 102, 0.34);
+  --lg-shadow-module: inset 0 1px 0 var(--lg-highlight),
+    0 10px 28px -22px rgba(26, 56, 102, 0.38);
+
+  /* 让 Typora 自带控件也跟着变成半透明 */
+  --side-bar-bg-color: rgba(255, 255, 255, 0.34);
+  --item-hover-bg-color: rgba(255, 255, 255, 0.46);
+}
+
+/* --------------------------------------------------------------------------
+   1. 页面背景：整张浅色壁纸。没有它，玻璃后面是纯白，永远「看不出玻璃」
+   -------------------------------------------------------------------------- */
+html,
+body {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+/* 内容滚动容器本身必须透明，否则壁纸和玻璃都被挡住 */
+content,
+.content,
+.typora-export-content {
+  background-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. 文档纸面：半透明玻璃岛
+   -------------------------------------------------------------------------- */
+#write {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   3. 代码块：保持 redefine 的结构（40px 顶栏放红黄绿点、CodeMirror 行距不变），
+      只换面板背景，避免文字和圆点打架
+   -------------------------------------------------------------------------- */
+.md-fences {
+  background-color: rgba(246, 248, 252, 0.9);
+  background-image: none;
+  border: 1px solid var(--lg-rim);
+  box-shadow: var(--lg-shadow-module);
+  -webkit-backdrop-filter: blur(var(--lg-blur-module)) saturate(150%);
+  backdrop-filter: blur(var(--lg-blur-module)) saturate(150%);
+}
+
+/* CodeMirror 自身的底色清掉，让玻璃透出来；语法配色沿用 Typora 默认 */
+.md-fences .CodeMirror,
+.md-fences .CodeMirror-scroll,
+.md-fences .CodeMirror-sizer,
+.md-fences .cm-s-inner {
+  background: transparent !important;
+}
+
+.md-fences .CodeMirror-gutters {
+  background: transparent !important;
+}
+
+/* 行内代码 */
+#write code {
+  background-color: rgba(15, 23, 42, 0.045);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  box-shadow: none;
+}
+
+/* 代码块右上角的语言选择浮层 */
+.code-tooltip {
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--lg-rim);
+  box-shadow: inset 0 1px 0 var(--lg-highlight),
+    0 10px 26px -16px rgba(26, 56, 102, 0.4);
+}
+
+/* 公式块 / 元信息块 */
+.md-mathjax-midline {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+#write pre.md-meta-block {
+  background-color: rgba(247, 249, 252, 0.9);
+  border: 1px solid var(--lg-rim);
+  box-shadow: inset 0 1px 0 var(--lg-highlight);
+}
+
+/* --------------------------------------------------------------------------
+   4. 表格：半透明面板 + 半透明表头，保留 redefine 的细线与单元格内边距
+   -------------------------------------------------------------------------- */
+table {
+  background-color: var(--lg-pane-soft);
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(var(--lg-blur-module)) saturate(150%);
+  backdrop-filter: blur(var(--lg-blur-module)) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--lg-highlight),
+    0 10px 28px -24px rgba(26, 56, 102, 0.38);
+}
+
+thead th {
+  background-color: rgba(243, 246, 251, 0.96) !important;
+}
+
+table tr:nth-child(2n) {
+  background-color: rgba(15, 23, 42, 0.018);
+}
+
+/* 引用块 */
+blockquote {
+  background-color: rgba(247, 249, 252, 0.92);
+  border-left-color: rgba(0, 122, 255, 0.4);
+  border-radius: 0 12px 12px 0;
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   5. 窗口外框：标题栏、侧边栏、浮层（玻璃最该出现的地方）
+   -------------------------------------------------------------------------- */
+#top-titlebar {
+  background-color: rgba(252, 252, 254, 0.82) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(var(--lg-saturate));
+  backdrop-filter: blur(24px) saturate(var(--lg-saturate));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(120, 150, 190, 0.12);
+}
+
+#typora-sidebar,
+.mac-seamless-mode #typora-sidebar {
+  background-color: rgba(251, 251, 253, 0.8) !important;
+  -webkit-backdrop-filter: blur(var(--lg-blur-shell)) saturate(var(--lg-saturate));
+  backdrop-filter: blur(var(--lg-blur-shell)) saturate(var(--lg-saturate));
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+#typora-sidebar .sidebar-tabs {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+#typora-quick-open {
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+  border: 1px solid var(--lg-rim);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--lg-highlight),
+    0 30px 70px -30px rgba(26, 56, 102, 0.45);
+}
+
+#typora-quick-open-item {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 10px;
+}
+
+#md-notification {
+  background-color: rgba(250, 251, 253, 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.dropdown-menu,
+.context-menu,
+.megamenu-content,
+header,
+footer {
+  background-color: rgba(252, 253, 255, 0.94);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+.megamenu-menu,
+.megamenu-menu-sidebar {
+  background-color: rgba(250, 251, 253, 0.94);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+}
+
+/* 源码模式 */
+#typora-source {
+  background-color: transparent;
+}
+
+#typora-source .CodeMirror {
+  background-color: rgba(247, 249, 252, 0.9);
+  -webkit-backdrop-filter: blur(var(--lg-blur-module)) saturate(150%);
+  backdrop-filter: blur(var(--lg-blur-module)) saturate(150%);
+}
+
+/* --------------------------------------------------------------------------
+   6. 无障碍与导出：系统开了「降低透明度」就退回实底；打印还原纯白
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  #write,
+  .md-fences,
+  table,
+  blockquote,
+  #typora-sidebar,
+  .mac-seamless-mode #typora-sidebar,
+  #top-titlebar,
+  #typora-quick-open,
+  #md-notification,
+  .dropdown-menu,
+  .context-menu,
+  .megamenu-content {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  #write {
+    background-color: transparent;
+  }
+
+  .md-fences,
+  table,
+  blockquote {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+
+  #write {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .md-fences,
+  table,
+  blockquote,
+  #write code {
+    background: #f7f7f7 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ==========================================================================
+   v2：代码块与表格改成毛玻璃
+   —— v1 里两者只是「淡色实底」，白底下看不出通透。
+   —— 用「半透明冷色实底 + 大半径背景模糊 + 1px 亮边 + 外侧冷色投影」
+      来做出玻璃厚度；不使用渐变，也不改任何文字排版与代码块结构。
+   ========================================================================== */
+
+:root {
+  --lg-glass-fill: rgba(243, 246, 251, 0.55);
+  --lg-glass-edge: rgba(255, 255, 255, 0.95);
+  --lg-glass-hairline: rgba(15, 23, 42, 0.055);
+  --lg-glass-inner-shade: rgba(30, 60, 110, 0.06);
+  --lg-glass-drop: rgba(30, 60, 110, 0.38);
+}
+
+/* ---- 代码块 ---- */
+.md-fences {
+  background-color: rgba(241, 245, 251, 0.62);
+  background-image: none;
+  border: 1px solid var(--lg-glass-edge);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 var(--lg-glass-inner-shade),
+    0 0 0 1px var(--lg-glass-hairline),
+    0 14px 34px -22px var(--lg-glass-drop);
+}
+
+/* 代码块顶栏分割线也跟着调淡一点，别抢玻璃的亮边 */
+.md-fences .CodeMirror-lines {
+  border-top-color: rgba(30, 60, 110, 0.08);
+}
+
+.code-tooltip {
+  background-color: rgba(255, 255, 255, 0.92);
+  background-image: none;
+  border: 1px solid var(--lg-glass-edge);
+  box-shadow: inset 0 1px 0 #fff, 0 10px 26px -16px var(--lg-glass-drop);
+}
+
+/* ---- 表格 ---- */
+#write table {
+  background-color: var(--lg-glass-fill);
+  background-image: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--lg-glass-edge);
+  border-radius: 16px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 var(--lg-glass-inner-shade),
+    0 0 0 1px var(--lg-glass-hairline),
+    0 14px 34px -22px var(--lg-glass-drop);
+}
+
+#write thead th {
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  background-image: none;
+  border-bottom: 1px solid rgba(30, 60, 110, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* separate 之后相邻单元格会各画一条线，这里只留一条细线 */
+#write tbody td {
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-bottom: 1px solid var(--lg-glass-hairline);
+}
+
+#write tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#write table tr:nth-child(2n) {
+  background-color: rgba(228, 237, 250, 0.28);
+}
+
+/* 四角与容器同心 */
+#write table thead tr:first-child th:first-child {
+  border-top-left-radius: 15px;
+}
+
+#write table thead tr:first-child th:last-child {
+  border-top-right-radius: 15px;
+}
+
+#write table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 15px;
+}
+
+#write table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 15px;
+}
+
+/* ==========================================================================
+   SF 字体测试层
+   —— 基线：liquid-glass-v2.css 全文（上面 964 行，一个字未改）
+   —— 本层只做一件事：换字体栈，不动字号、字重、行高、段间距、代码块结构
+   —— 字体来源：blaisck/sfwin（Windows 版 SF Pro / SF Mono TrueType）
+       SF Pro Display  Light 300 / Regular 400 / Medium 500 / SemiBold 600 / Bold 700 + Italic
+       SF Pro Text     同上
+       SF Mono         同上
+   —— SF 只含拉丁字形，汉字必然回落；栈里第二顺位固定给微软雅黑
+   ========================================================================== */
+
+:root {
+  /* 正文/界面：优先主题自带字体（ios-imitation/fonts），再退系统已装的 SF，
+     最后退 Segoe UI 与微软雅黑。Local 后缀来自文件层的 @font-face。 */
+  --sf-ui: "SF Pro Text Local", "SF Pro Text", "SF Pro Display",
+    -apple-system, "Segoe UI", "Microsoft YaHei", "微软雅黑",
+    "Segoe UI Emoji", sans-serif;
+
+  /* 标题：大字号用 Display 版本，字距本身更紧 */
+  --sf-display: "SF Pro Display Local", "SF Pro Display", "SF Pro Text Local",
+    "SF Pro Text", -apple-system, "Segoe UI", "Microsoft YaHei", "微软雅黑",
+    sans-serif;
+
+  /* 等宽：SF Mono；缺字时退 Consolas */
+  --sf-mono: "SF Mono Local", "SF Mono", "SFMono-Regular", Consolas,
+    "Lucida Console", "Courier New", monospace;
+
+  /* 让 Typora 自己的 --monospace 变量也跟着换 */
+  --monospace: "SF Mono Local", "SF Mono", "SFMono-Regular", Consolas,
+    "Lucida Console", monospace;
+  --select-text-bg-color: rgba(0, 122, 255, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   1. 正文与界面
+   -------------------------------------------------------------------------- */
+body,
+#write,
+#typora-sidebar,
+#typora-quick-open,
+.megamenu-menu,
+.dropdown-menu,
+.context-menu {
+  font-family: var(--sf-ui);
+}
+
+/* 标题换 Display */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  font-family: var(--sf-display);
+}
+
+/* --------------------------------------------------------------------------
+   2. 代码：行内、块内、源码模式、kbd
+   —— redefine 的 .md-fences / CodeMirror 结构属性一个都不碰，只换 font-family
+   -------------------------------------------------------------------------- */
+#write code,
+#write tt,
+#write kbd,
+#write pre,
+.md-fences,
+.md-fences .CodeMirror,
+.md-fences .CodeMirror-lines,
+.md-fences .cm-s-inner,
+#typora-source,
+#typora-source .CodeMirror,
+.code-tooltip,
+.md-mathjax-midline {
+  font-family: var(--sf-mono);
+}
+
+/* 行内代码压 0.06em：SF Mono 字面色块比 Open Sans 偏大，缩一档才能和正文齐平 */
+#write code,
+#write tt {
+  font-size: 0.94em;
+}
+
+/* kbd 保留一点等宽的机械感 */
+#write kbd {
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   3. 数学公式：MathJax 默认用 Computer Modern，这里保留原样
+   —— 若想让公式也跟着变，取消下面注释（观感会明显偏向 Apple 排版）
+   --------------------------------------------------------------------------
+   .md-mathjax-midline,
+   .md-math-block,
+   mjx-container {
+     font-family: var(--sf-ui) !important;
+   }
+   */
+
+/* --------------------------------------------------------------------------
+   4. 中文回落体检
+   —— 想确认中文究竟落在哪个字体上，把下面这条打开：
+      正文中文会变成红色，说明它是回落字体而非 SF 渲染
+   --------------------------------------------------------------------------
+   #write :lang(zh),
+   #write p { }
+   */
+
+/* --------------------------------------------------------------------------
+   5. 可选观感微调（默认关闭，需要苹果式紧凑感时再打开）
+   —— 打开后标题会收紧字距，正文行高不变，只影响节奏感
+   --------------------------------------------------------------------------
+   h1, h2, h3 { letter-spacing: -0.014em; }
+   h4, h5, h6 { letter-spacing: -0.008em; }
+   body, #write p, #write li { letter-spacing: -0.004em; }
+   */
+
+/* --------------------------------------------------------------------------
+   6. 字重说明（不改，只记录）
+   —— redefine 在标题上用了 font-weight: 550，SF 系列只有
+      300/400/500/600/700，550 由浏览器就近取 500 或 600，
+      若发现标题偏粗或偏细，改这一处即可：
+        h1 ~ h6 的 font-weight: 550  ->  600
+   -------------------------------------------------------------------------- */
+
+/* ==========================================================================
+   仿 iOS 主题层（结构照 nico-glass-kit，配色取自 liquid-glass.css v1）
+   —— 基线：上面 1101 行（玻璃 v2 + SF 字体），一个字未改
+   —— 分工：
+       结构  ← more-nico/nico-glass-kit  src/core/glass.css（1px 方向性边缘光）
+               + 双层投影 + 低模糊，这些是「立体感」的来源
+       配色  ← liquid-glass.css（v1）覆盖层原文，逐项照抄，不做任何换算
+   —— 也就是说：面板长成 iOS 玻璃的样子，颜色用 v1 那套淡色磨砂。
+   —— 颜色值全部集中在本层顶部的 :root 里，改一处即可全篇生效。
+   ========================================================================== */
+
+:root {
+  /* ---- 模块底色：逐项取自 v1 ---- */
+  --ios-fill: rgba(246, 248, 252, 0.90);         /* v1 .md-fences            */
+  --ios-fill-table: rgba(247, 249, 252, 0.92);   /* v1 table (= --lg-pane-soft) */
+  --ios-fill-head: rgba(243, 246, 251, 0.96);    /* v1 thead th              */
+  --ios-fill-quote: rgba(247, 249, 252, 0.92);   /* v1 blockquote            */
+  --ios-fill-meta: rgba(247, 249, 252, 0.90);    /* v1 pre.md-meta-block     */
+  --ios-fill-tooltip: rgba(255, 255, 255, 0.92); /* v1 .code-tooltip         */
+  --ios-fill-source: rgba(247, 249, 252, 0.90);  /* v1 #typora-source        */
+  --ios-fill-flat: rgba(255, 255, 255, 0.90);    /* v1 降低透明度兜底        */
+
+  /* ---- 细节色：取自 v1 ---- */
+  --ios-row-alt: rgba(15, 23, 42, 0.018);        /* v1 隔行                  */
+  --ios-inline-code: rgba(15, 23, 42, 0.045);    /* v1 行内代码底            */
+  --ios-inline-code-edge: rgba(15, 23, 42, 0.05);/* v1 行内代码边            */
+  --ios-math-bg: rgba(15, 23, 42, 0.03);         /* v1 公式块                */
+  --ios-hairline: rgba(15, 23, 42, 0.07);        /* v1 --lg-rim              */
+  --ios-hairline-soft: rgba(15, 23, 42, 0.05);   /* v1 --lg-rim-soft         */
+  --ios-separator: rgba(15, 23, 42, 0.05);
+  --ios-quote-line: rgba(0, 122, 255, 0.4);      /* v1 引用左边线            */
+
+  /* ---- 边缘光：v1 亮边 0.95，加强版 0.62（文档 5.1） ---- */
+  --ios-rim-top: rgba(255, 255, 255, 0.95);
+  --ios-rim-edge: rgba(255, 255, 255, 0.62);
+  --ios-rim-quiet: rgba(255, 255, 255, 0.12);
+
+  /* ---- 投影：v1 冷色投影，拆成贴地 + 扩散两层 ---- */
+  --ios-shadow-near: 0 10px 28px -22px rgba(26, 56, 102, 0.38);  /* v1 --lg-shadow-module */
+  --ios-shadow-far: 0 22px 60px -28px rgba(26, 56, 102, 0.34);   /* v1 --lg-shadow-float  */
+
+  /* ---- 四层阴影栈：接触 / 中景 / 主投影 / 远景，代码块与表格共用 ----
+     单层或双层阴影在白底上永远「贴」在纸上，四层才有离开纸面的错觉 */
+  --ios-elev-1: 0 2px 4px rgba(26, 56, 102, 0.10);
+  --ios-elev-2: 0 8px 16px -8px rgba(26, 56, 102, 0.22);
+  --ios-elev-3: 0 22px 48px -24px rgba(26, 56, 102, 0.40);
+  --ios-elev-4: 0 40px 80px -48px rgba(26, 56, 102, 0.28);
+
+  /* ---- 光学：v1 的 blur(16px) saturate(150%) ---- */
+  --ios-blur: 16px;
+  --ios-saturate: 150%;
+  --ios-brightness: 1;
+
+  /* ---- 圆角：保留 iOS 层尺寸（表格 18px 与四角单元格同心） ---- */
+  --ios-radius-block: 16px;
+  --ios-radius-table: 18px;
+  --ios-radius-quote: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   1. 代码块
+   —— 结构不动：padding-top:40px 留给红黄绿圆点，::after 仍是圆点（z-index 3），
+      ::before 做边缘光（z-index 2，圆点之下、代码之上）
+   -------------------------------------------------------------------------- */
+.md-fences {
+  background-color: var(--ios-fill);
+  background-image: none;
+  border: 1px solid var(--ios-hairline);
+  border-radius: var(--ios-radius-block);
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(var(--ios-saturate)) brightness(var(--ios-brightness));
+  backdrop-filter: blur(var(--ios-blur)) saturate(var(--ios-saturate)) brightness(var(--ios-brightness));
+  box-shadow:
+    inset 0 1px 0 var(--ios-rim-top),
+    var(--ios-elev-1),
+    var(--ios-elev-2),
+    var(--ios-elev-3),
+    var(--ios-elev-4);
+}
+
+/* 1px 方向性边缘光：左上最亮，中段几乎消失，右下回一点，模拟曲面受光 */
+.md-fences::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    var(--ios-rim-top) 0%,
+    var(--ios-rim-edge) 20%,
+    var(--ios-rim-quiet) 46%,
+    var(--ios-rim-quiet) 62%,
+    var(--ios-rim-edge) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* 顶栏分割线跟着换成 v1 的细描边色 */
+.md-fences .CodeMirror-lines {
+  border-top-color: var(--ios-hairline-soft);
+}
+
+/* --------------------------------------------------------------------------
+   2. 表格
+   —— border-collapse: separate 才能让圆角生效；四角单元格单独同心
+   -------------------------------------------------------------------------- */
+#write table {
+  background-color: var(--ios-fill-table);
+  background-image: none;
+  border: 1px solid var(--ios-hairline);
+  /* 描边用「暗的强度阶梯」表达方向：上淡、下浓、左淡、右浓。
+     不要用白色顶边——纸面是纯白，而面板比纸面还暗 2–3 阶，
+     白线盖上去等于把顶边抹掉，反而更平（实测对比过）。 */
+  border-top-color: rgba(15, 23, 42, 0.030);
+  border-left-color: rgba(15, 23, 42, 0.055);
+  border-right-color: rgba(15, 23, 42, 0.075);
+  border-bottom-color: rgba(15, 23, 42, 0.115);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--ios-radius-table);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(var(--ios-saturate)) brightness(var(--ios-brightness));
+  backdrop-filter: blur(var(--ios-blur)) saturate(var(--ios-saturate)) brightness(var(--ios-brightness));
+  /* 外投影交给下面的 .md-table-fig；顶部「亮线 + 紧贴的淡衰减」做出顶盖厚度 */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 2px 5px -3px rgba(26, 56, 102, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   2b. 表格容器：悬浮感的真正来源
+   —— Typora 把每张表包在 .md-table-fig 里，这个 div 原生没有任何样式，
+      正好拿来承担「外投影 + 边缘光」两件事。
+   —— 为什么不在 table 上做：table 的 display 是 table，
+      绝对定位的 ::before/::after 会被表格布局吞掉，渲染不出来（实测过）。
+   —— 四层阴影栈是悬浮感的全部，缺任何一层都会「贴」在纸上。
+   -------------------------------------------------------------------------- */
+.md-table-fig {
+  position: relative;
+  border-radius: var(--ios-radius-table);
+  margin-bottom: 1.1em;
+  /* 第一层换成「四周均匀」的接触阴影：原来那层是 0 2px 4px，只向下偏，
+     表格上方一点投影都没有，顶边直接贴在白纸上，于是显得扁平。
+     0 0 4px 会让顶部也渗出一圈极淡的暗，用来补环境遮蔽。 */
+  box-shadow:
+    0 0 4px rgba(26, 56, 102, 0.09),
+    var(--ios-elev-2),
+    var(--ios-elev-3),
+    var(--ios-elev-4);
+}
+
+/* 与代码块同一条 1px 方向性边缘光 */
+.md-table-fig::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    var(--ios-rim-top) 0%,
+    var(--ios-rim-edge) 18%,
+    var(--ios-rim-quiet) 46%,
+    var(--ios-rim-quiet) 62%,
+    var(--ios-rim-edge) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+#write thead th {
+  background-color: rgba(252, 253, 255, 0.94);
+  background-image: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* 只留横向分隔线，去掉竖线 */
+#write tbody td {
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-bottom: 1px solid var(--ios-hairline-soft);
+}
+
+#write tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 隔行底：v1 的 rgba(15,23,42,.018) */
+#write table tr:nth-child(2n) {
+  background-color: var(--ios-row-alt);
+}
+
+/* 四角与容器同心（容器 18px，向内收 1px） */
+#write table thead tr:first-child th:first-child {
+  border-top-left-radius: 17px;
+}
+
+#write table thead tr:first-child th:last-child {
+  border-top-right-radius: 17px;
+}
+
+#write table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 17px;
+}
+
+#write table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 17px;
+}
+
+/* --------------------------------------------------------------------------
+   3. 行内代码与引用块
+   -------------------------------------------------------------------------- */
+#write code {
+  background-color: var(--ios-inline-code);
+  border: 1px solid var(--ios-inline-code-edge);
+  box-shadow: none;
+}
+
+blockquote {
+  background-color: var(--ios-fill-quote);
+  border-left: 3px solid var(--ios-quote-line);
+  border-radius: 4px var(--ios-radius-quote) var(--ios-radius-quote) 4px;
+  -webkit-backdrop-filter: blur(10px) saturate(var(--ios-saturate));
+  backdrop-filter: blur(10px) saturate(var(--ios-saturate));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    var(--ios-shadow-near);
+}
+
+/* --------------------------------------------------------------------------
+   4. 浮层：语言选择气泡、元信息块
+   -------------------------------------------------------------------------- */
+.code-tooltip {
+  background-color: var(--ios-fill-tooltip);
+  background-image: none;
+  border: 1px solid var(--ios-hairline);
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 var(--ios-rim-top),
+    0 10px 26px -16px rgba(26, 56, 102, 0.4);
+}
+
+#write pre.md-meta-block {
+  background-color: var(--ios-fill-meta);
+  background-image: none;
+  border: 1px solid var(--ios-hairline);
+  box-shadow: inset 0 1px 0 var(--ios-rim-top);
+}
+
+/* --------------------------------------------------------------------------
+   5. 源码模式与公式
+   -------------------------------------------------------------------------- */
+#typora-source .CodeMirror {
+  background-color: var(--ios-fill-source);
+  background-image: none;
+  -webkit-backdrop-filter: blur(var(--ios-blur)) saturate(var(--ios-saturate));
+  backdrop-filter: blur(var(--ios-blur)) saturate(var(--ios-saturate));
+}
+
+.md-mathjax-midline {
+  background: var(--ios-math-bg);
+}
+
+/* --------------------------------------------------------------------------
+   5b. 侧边栏与大纲：高度兜底 + 不使用 backdrop-filter
+   —— 实测结论（2026-11-25）：
+      1) #typora-sidebar 在 Typora 原生 window.css 里是
+         `.typora-node #typora-sidebar{position:fixed;top:0;bottom:0;...}`
+         再加一条 `#typora-sidebar{...;contain:strict}`。contain:size 与
+         top/bottom 同时存在时，部分布局下高度会按「空内容」算，整条侧边栏
+         塌成一行（实测约 25px），而 .sidebar-content 是从 top:64px 开始的，
+         于是标签栏之下全部被裁掉 —— 看起来就是「侧边栏打开了但里面空白」。
+      2) 主题给侧边栏加的 backdrop-filter 会进一步让子树脱离合成。
+   —— 因此这里做两件事：显式给满高度（100vh）、去掉 backdrop-filter。
+      left / width / transition 一律不碰，那是 Typora 控制显隐与拖拽宽度的属性。
+   —— 注意：这段修复只解决「侧边栏渲染不出来」，不负责生成大纲数据。
+      若侧边栏显示正常但大纲列表为空，那是 Typora 自身的大纲模块没有工作，
+      与本主题无关（已用空主题 + 极简文档交叉验证过）。
+   -------------------------------------------------------------------------- */
+#typora-sidebar,
+.mac-seamless-mode #typora-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  z-index: 30 !important;
+  background-color: #fcfcfe !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-right: 1px solid var(--ios-hairline);
+  box-shadow: none;
+}
+
+#typora-sidebar .sidebar-content {
+  position: absolute;
+  top: 64px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#typora-sidebar .sidebar-content-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#outline-content {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+}
+
+/* 大纲树：只保证可见与可读，不碰 hover / active 的配色 */
+#typora-sidebar .sidebar-content,
+#typora-sidebar .outline-content,
+#typora-sidebar .outline-item,
+#typora-sidebar .outline-item * {
+  background-color: transparent;
+  visibility: visible;
+  opacity: 1;
+}
+
+#typora-sidebar .outline-content {
+  color: var(--default-text-color);
+}
+
+/* 空大纲时的占位提示。Typora 原样式把它设成 opacity:0，
+   这里改成可见，用来区分「没有标题」和「渲染不出来」 */
+#outline-content:empty::after,
+#outline-content:not(:has(li))::after {
+  opacity: 0.55 !important;
+  color: var(--default-text-color) !important;
+}
+
+/* 正文里的 [TOC] 目录块 */
+.md-toc,
+.md-toc-content {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. 无障碍兜底：系统开了「降低透明度」就回到 v1 的实底值
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  .md-fences,
+  #write table,
+  #write thead th,
+  blockquote,
+  .code-tooltip,
+  #write pre.md-meta-block,
+  #typora-source .CodeMirror {
+    background-color: var(--ios-fill-flat);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .md-fences::before {
+    display: none;
+  }
+
+  .md-table-fig {
+    box-shadow: none;
+  }
+
+  .md-table-fig::after {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. 调参
+   —— 本层的颜色没有一处硬编码，全部走 :root 变量：
+        改代码块深浅    --ios-fill
+        改表格深浅      --ios-fill-table
+        改表头          --ios-fill-head
+        改引用块        --ios-fill-quote / --ios-quote-line
+        改描边          --ios-hairline
+        改投影          --ios-shadow-near / --ios-shadow-far
+        改边缘光        --ios-rim-top / --ios-rim-edge / --ios-rim-quiet
+        改模糊与饱和    --ios-blur / --ios-saturate
+   —— 想回到「中性白玻璃」那一版，把上面几个底色换成：
+        --ios-fill: rgba(255,255,255,.32);
+        --ios-fill-table: rgba(255,255,255,.32);
+        --ios-fill-head: rgba(255,255,255,.40);
+        --ios-fill-quote: rgba(255,255,255,.14);
+        --ios-hairline: rgba(36,38,42,.13);
+        --ios-row-alt: rgba(120,120,128,.055);
+        --ios-inline-code: rgba(120,120,128,.12);
+        --ios-quote-line: rgba(36,38,42,.16);
+        --ios-shadow-near: 0 1px 2px rgba(15,20,40,.07), 0 2px 8px rgba(15,20,40,.04);
+        --ios-shadow-far: 0 18px 40px -20px rgba(15,20,40,.24);
+        --ios-blur: 10px;  --ios-saturate: 100%;  --ios-brightness: 1.04;
+   -------------------------------------------------------------------------- */

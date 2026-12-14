@@ -1,0 +1,218 @@
+/* GlassSurface layer stack + Low tier styles (the base every tier builds on). */
+
+.ngs-render-group {
+  position: relative;
+}
+
+.ngs-render-host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ngs-render-layer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ngs-render-defs {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ngs-surface {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  font-family: var(--ngs-font-family);
+  color: var(--ngs-text);
+  box-shadow: var(--ngs-shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+  /* Light/Dark token flips fade instead of snapping. Only properties the
+     backdrop probe does not read are transitioned; the tint lives on
+     .ngs-effect and is deferred by the probe scheduler after a flip. */
+  transition:
+    color var(--ngs-transition),
+    box-shadow var(--ngs-transition);
+}
+
+/*
+ * Fills the container so the effect/highlight layers (absolute inset-0)
+ * always cover the full element box — e.g. fixed-size icon buttons where the
+ * content alone would only span the icon's height. Flex column keeps the
+ * content layer stretched (and thus centered) in both axes.
+ */
+.ngs-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+}
+
+.ngs-effect,
+.ngs-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Backdrop layer: tint is CSS in every tier so degradation stays consistent. */
+.ngs-effect {
+  z-index: 0;
+  background: color-mix(
+    in oklab,
+    var(--ngs-glass-tint) calc(var(--ngs-glass-tint-strength) * 100%),
+    transparent
+  );
+  transition:
+    opacity var(--ngs-transition),
+    background-color var(--ngs-transition);
+}
+
+/* No backdrop-filter at all: fall back to a mostly opaque fill. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ngs-effect {
+    background: var(--ngs-tint-fallback);
+  }
+}
+
+/*
+ * Rim-light layer:
+ *  - base: uniform inset edge lines + a uniform 1px gradient border (even all
+ *    around, no static blob);
+ *  - specular: driven by --ngx/--ngy/--ngs-spec-o (set from JS on pointer
+ *    move) — a soft inner sheen plus an edge-ring glint that follows the
+ *    pointer; --ngs-spec-o is 0 without a pointer, so the rim stays uniform.
+ *    While the glint is active (spec-o → 1) the static border dims to ~30%
+ *    brightness so the directional glint takes over; it recovers on leave.
+ *  - --ngs-hl (highlightIntensity) scales every highlight channel.
+ */
+.ngs-highlight {
+  z-index: 1;
+  background: radial-gradient(
+    200px circle at var(--ngx, 50%) var(--ngy, 50%),
+    color-mix(
+        in srgb,
+        var(--ngs-highlight-color, #fff)
+          calc(8% * var(--ngs-spec-o, 0) * var(--ngs-hl, 1)),
+        transparent
+      ),
+    transparent 70%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--ngs-rim-top-soft),
+    inset 0 -1px 0 var(--ngs-rim-bottom);
+  transition: box-shadow var(--ngs-transition);
+}
+
+.ngs-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    160deg,
+    var(--ngs-rim-top) 0%,
+    var(--ngs-rim-edge) 22%,
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(255, 255, 255, 0.02) 60%,
+    var(--ngs-rim-edge) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: calc(0.8 * var(--ngs-hl, 1) * (1 - 0.7 * var(--ngs-spec-o, 0)));
+}
+
+/* Pointer-following specular glint, masked to a 2px edge ring. */
+.ngs-highlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: radial-gradient(
+    140px circle at var(--ngx, 50%) var(--ngy, 50%),
+    color-mix(
+        in srgb,
+        var(--ngs-highlight-color, #fff)
+          calc(65% * var(--ngs-spec-o, 0) * var(--ngs-hl, 1)),
+        transparent
+      ),
+    color-mix(
+        in srgb,
+        var(--ngs-highlight-color, #fff)
+          calc(18% * var(--ngs-spec-o, 0) * var(--ngs-hl, 1)),
+        transparent
+      )
+      40%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.ngs-content {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/*
+ * Glyph-shaped glass (GlassText): the character's own outline is the glass
+ * boundary. Both layers are clipped by mask images rasterised from the glyph
+ * (`--ngs-shape-mask` = coverage, `--ngs-shape-ring` = outline band), so the
+ * tint, the refraction, the rim light and the pointer glint all land on the
+ * glyph. The tile box has no corners and casts no shadow of its own.
+ */
+.ngs-surface[data-ngs-shape='glyph'] {
+  box-shadow: none;
+}
+
+.ngs-surface[data-ngs-shape='glyph'] .ngs-effect,
+.ngs-surface[data-ngs-shape='glyph'] .ngs-highlight {
+  border-radius: 0;
+  /* Shorthand so the base `mask-composite: exclude` cannot leak through. */
+  -webkit-mask: var(--ngs-shape-mask) center / 100% 100% no-repeat;
+  mask: var(--ngs-shape-mask) center / 100% 100% no-repeat;
+}
+
+/* The material is inherited unchanged. Only the geometry of its masks changes. */
+.ngs-surface[data-ngs-shape='glyph'] .ngs-highlight {
+  box-shadow: none;
+}
+
+.ngs-surface[data-ngs-shape='glyph'] .ngs-highlight::before {
+  padding: 0;
+  -webkit-mask: var(--ngs-shape-ring) center / 100% 100% no-repeat;
+  mask: var(--ngs-shape-ring) center / 100% 100% no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
+
+.ngs-surface[data-ngs-shape='glyph'] .ngs-highlight::after {
+  padding: 0;
+  -webkit-mask: var(--ngs-shape-glint) center / 100% 100% no-repeat;
+  mask: var(--ngs-shape-glint) center / 100% 100% no-repeat;
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
+}
